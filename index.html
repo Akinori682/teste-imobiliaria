@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Lomas Imobiliária · Protótipo</title>
+<meta name="claude:search" content="Protótipo de site de imobiliária em português de Portugal, com imóveis fictícios na zona da Moita. Permite filtrar por comprar ou arrendar, tipologia, zona e preço, abrir o detalhe de cada imóvel e pedir uma visita. Estilo limpo e moderno, azul-petróleo, semelhante a um portal imobiliário.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f6f5;--surface:#fff;--ink:#10272c;--muted:#546a6f;--brand:#0f4c5c;--brand-ink:#fff;--accent:#e0a526;--line:#d5e0de;--tile:#0f4c5c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1b1f;--surface:#132a30;--ink:#e8f1f0;--muted:#9bb2b6;--brand:#4fb3c9;--brand-ink:#06242b;--line:#244148;--tile:#4fb3c9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1b1f;--surface:#132a30;--ink:#e8f1f0;--muted:#9bb2b6;--brand:#4fb3c9;--brand-ink:#06242b;--line:#244148;--tile:#4fb3c9;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.note{background:var(--ink);color:var(--bg);font-size:.85rem;text-align:center;padding:6px 12px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 1.5rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--brand)}
+nav{display:flex;gap:22px;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.hero{background:var(--tile);position:relative;overflow:hidden;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;opacity:.14;background:
+radial-gradient(circle at 50% 50%,transparent 0 9px,#fff 10px 11px,transparent 12px) 0 0/44px 44px,
+radial-gradient(circle at 0 0,transparent 0 9px,#fff 10px 11px,transparent 12px) 0 0/44px 44px}
+:root:not([data-theme="light"]) .hero{color:#06242b}
+.hero .wrap{position:relative;padding-top:64px;padding-bottom:140px}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;max-width:14ch;letter-spacing:-.025em}
+.hero p{max-width:46ch;font-size:1.1rem;margin:16px 0 0;opacity:.92}
+@media (prefers-color-scheme:light){.hero{color:#fff}}
+.search{position:relative;margin:-84px auto 0;background:var(--surface);border-radius:16px;padding:20px;box-shadow:0 12px 40px rgba(8,30,36,.22);border:1px solid var(--line)}
+.tabs{display:inline-flex;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:14px}
+.tabs button{border:0;background:none;color:var(--muted);font:600 .95rem Figtree,sans-serif;padding:8px 20px;border-radius:7px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+select,input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.btn{border:0;cursor:pointer;background:var(--accent);color:#2a1d00;font:700 1rem Figtree,sans-serif;border-radius:10px;padding:12px 20px;align-self:end}
+.btn:hover{filter:brightness(1.06)}
+.btn.alt{background:var(--brand);color:var(--brand-ink)}
+section{padding:56px 0 8px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:700}
+.count{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.img{aspect-ratio:16/10;position:relative}
+.img svg{display:block;width:100%;height:100%}
+.tag{position:absolute;top:10px;left:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.8rem;padding:3px 10px;border-radius:99px}
+.en{position:absolute;top:10px;right:10px;background:#2e8b57;color:#fff;font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:6px}
+.body{padding:14px 16px 16px}
+.price{font:800 1.4rem "Bricolage Grotesque",sans-serif;color:var(--brand)}
+.body h3{font-size:1.1rem;font-weight:600;margin:4px 0 2px}
+.zone{color:var(--muted);font-size:.92rem}
+.meta{display:flex;gap:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.about p{color:var(--muted);max-width:56ch}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:12px}
+.contact .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{background:#e3f4ea;color:#0d4a27;border-radius:10px;padding:12px;font-weight:600}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:0;border-radius:16px;padding:0;width:min(680px,94vw);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(5,20,24,.6)}
+dialog .body{padding:20px 22px 24px}
+dialog .img{aspect-ratio:2/1}
+.close{position:absolute;top:10px;right:10px;border:0;background:var(--surface);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:2}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.facts div{background:var(--bg);border-radius:10px;padding:10px;text-align:center;font-size:.85rem;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-size:1.05rem}
+@media (max-width:860px){.fields{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}}
+@media (max-width:560px){.grid,.fields,.contact .row{grid-template-columns:1fr}nav{display:none}.facts{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="note">Protótipo com imóveis e preços fictícios, só para demonstração.</div>
+<header><div class="wrap">
+<a class="logo" href="#topo">Lomas<span>.</span></a>
+<nav><a href="#imoveis">Imóveis</a><a href="#agencia">A agência</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<main id="topo">
+<div class="hero"><div class="wrap">
+<h1>Encontre a casa certa na margem sul.</h1>
+<p>Apartamentos e moradias na Moita, Baixa da Banheira, Alhos Vedros e arredores, com acompanhamento até à escritura.</p>
+</div></div>
+
+<div class="wrap">
+<div class="search" role="search">
+<div class="tabs" role="group" aria-label="Tipo de negócio">
+<button type="button" data-mode="comprar" aria-pressed="true">Comprar</button>
+<button type="button" data-mode="arrendar" aria-pressed="false">Arrendar</button>
+</div>
+<div class="fields">
+<div><label for="fType">Tipologia</label><select id="fType"><option value="">Todas</option><option>T1</option><option>T2</option><option>T3</option><option>T4</option></select></div>
+<div><label for="fZone">Zona</label><select id="fZone"><option value="">Todas</option></select></div>
+<div><label for="fPrice">Preço máximo</label><select id="fPrice"></select></div>
+<button class="btn" type="button" id="go">Ver imóveis</button>
+</div>
+</div>
+
+<section id="imoveis">
+<div class="head"><h2 id="title">Imóveis para comprar</h2><span class="count" id="count" aria-live="polite"></span></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="agencia"><div class="about">
+<div><h2 style="font-size:clamp(1.6rem,3.4vw,2.2rem)">Uma agência da zona, para quem vive na zona.</h2>
+<p style="margin-top:14px">Conhecemos cada rua, cada escola e cada transporte. Acompanhamos a avaliação, as visitas, o crédito e a documentação, para que só tenha de decidir.</p>
+<p>Texto de exemplo: o conteúdo real é para substituir pelo da agência.</p></div>
+<form class="contact" id="contacto" onsubmit="return false">
+<h3>Peça uma visita</h3>
+<div class="row"><div><label for="cName">Nome</label><input id="cName" autocomplete="name"></div>
+<div><label for="cTel">Telemóvel</label><input id="cTel" type="tel" autocomplete="tel"></div></div>
+<div><label for="cMsg">Mensagem</label><textarea id="cMsg" rows="3"></textarea></div>
+<label style="display:flex;gap:8px;font-weight:400"><input type="checkbox" id="cOk" style="width:auto;margin-top:5px">Aceito que a agência trate os meus dados para responder a este pedido (RGPD).</label>
+<button class="btn alt" type="button" id="send">Enviar pedido</button>
+<div id="msg" role="status"></div>
+</form>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+<div>© 2026 Lomas &amp; Almeida, Lda · AMI 24864</div>
+<div>Política de privacidade (a redigir) · <a href="https://www.livroreclamacoes.pt" rel="noopener">Livro de Reclamações</a></div>
+</div></footer>
+
+<dialog id="dlg"><button class="close" aria-label="Fechar" id="x">×</button><div id="dbody"></div></dialog>
+
+<script>
+var P=[
+{id:1,t:"Apartamento renovado com varanda",z:"Moita",ty:"T2",m:"comprar",p:189000,a:84,b:1,e:"B",h:190,d:"Cozinha equipada, varanda virada a sul e lugar de garagem. A dois minutos do centro e dos transportes."},
+{id:2,t:"Moradia geminada com quintal",z:"Alhos Vedros",ty:"T3",m:"comprar",p:295000,a:162,b:2,e:"C",h:170,d:"Três quartos, sala com lareira, garagem para dois carros e quintal com espaço para churrasco."},
+{id:3,t:"Apartamento junto à estação",z:"Baixa da Banheira",ty:"T1",m:"comprar",p:124000,a:55,b:1,e:"D",h:205,d:"Ideal para primeira habitação ou investimento. Luminoso, em prédio com elevador."},
+{id:4,t:"Moradia isolada com piscina",z:"Gaio-Rosário",ty:"T4",m:"comprar",p:465000,a:240,b:3,e:"B-",h:160,d:"Terreno de 600 m², piscina, suíte no rés-do-chão e zona de lazer exterior."},
+{id:5,t:"Apartamento mobilado",z:"Moita",ty:"T2",m:"arrendar",p:850,a:78,b:1,e:"C",h:215,d:"Totalmente mobilado e equipado, pronto a habitar. Condomínio incluído na renda."},
+{id:6,t:"Apartamento com arrecadação",z:"Sarilhos Pequenos",ty:"T3",m:"arrendar",p:1050,a:110,b:2,e:"B",h:185,d:"Três quartos, duas casas de banho, arrecadação e estacionamento na rua."}
+];
+var $=function(s){return document.querySelector(s)},mode="comprar";
+var eur=function(n){return new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n)};
+var fmt=function(p){return p.m==="arrendar"?eur(p.p)+"/mês":eur(p.p)};
+function art(h){var c="hsl("+h+",42%,38%)",c2="hsl("+h+",50%,60%)";
+return '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g'+h+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl('+h+',55%,82%)"/><stop offset="1" stop-color="hsl('+h+',40%,66%)"/></linearGradient></defs><rect width="320" height="200" fill="url(#g'+h+')"/><circle cx="262" cy="46" r="20" fill="#f7d774" opacity=".85"/><rect y="150" width="320" height="50" fill="'+c+'" opacity=".55"/><rect x="70" y="72" width="150" height="82" fill="#fff"/><polygon points="58,74 145,28 232,74" fill="'+c+'"/><rect x="132" y="108" width="26" height="46" fill="'+c2+'"/><rect x="88" y="94" width="28" height="26" fill="'+c2+'"/><rect x="174" y="94" width="28" height="26" fill="'+c2+'"/></svg>'}
+function init(){
+var zs=[...new Set(P.map(function(p){return p.z}))].sort();
+zs.forEach(function(z){var o=document.createElement("option");o.textContent=z;$("#fZone").appendChild(o)});
+prices();render()}
+function prices(){var v=mode==="comprar"?[["","Qualquer"],[150000,"até 150 000 €"],[250000,"até 250 000 €"],[400000,"até 400 000 €"]]:[["","Qualquer"],[700,"até 700 €"],[900,"até 900 €"],[1200,"até 1 200 €"]];
+$("#fPrice").innerHTML=v.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")}
+function render(){
+var ty=$("#fType").value,z=$("#fZone").value,mx=+$("#fPrice").value||1e12;
+var r=P.filter(function(p){return p.m===mode&&(!ty||p.ty===ty)&&(!z||p.z===z)&&p.p<=mx});
+$("#title").textContent=mode==="comprar"?"Imóveis para comprar":"Imóveis para arrendar";
+$("#count").textContent=r.length+(r.length===1?" imóvel":" imóveis");
+$("#grid").innerHTML=r.length?r.map(function(p){return '<button class="card" data-id="'+p.id+'"><div class="img">'+art(p.h)+'<span class="tag">'+p.ty+'</span><span class="en" title="Classe energética">'+p.e+'</span></div><div class="body"><div class="price">'+fmt(p)+'</div><h3>'+p.t+'</h3><div class="zone">'+p.z+'</div><div class="meta"><span>'+p.a+' m²</span><span>'+p.b+(p.b>1?" WC":" WC")+'</span></div></div></button>'}).join(""):'<div class="empty">Nenhum imóvel com estes filtros. Experimente alargar o preço ou a zona.</div>'}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){mode=b.dataset.mode;document.querySelectorAll(".tabs button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});prices();render()}});
+["#fType","#fZone","#fPrice"].forEach(function(s){$(s).onchange=render});
+$("#go").onclick=function(){render();$("#imoveis").scrollIntoView()};
+$("#grid").onclick=function(e){var c=e.target.closest(".card");if(!c)return;var p=P.filter(function(q){return q.id==c.dataset.id})[0];
+$("#dbody").innerHTML='<div class="img">'+art(p.h)+'</div><div class="body"><div class="price">'+fmt(p)+'</div><h2 style="font-size:1.5rem;margin:4px 0">'+p.t+'</h2><div class="zone">'+p.z+' · Ref. LM-'+(100+p.id)+'</div><div class="facts"><div><b>'+p.ty+'</b>Tipologia</div><div><b>'+p.a+' m²</b>Área útil</div><div><b>'+p.b+'</b>Casas de banho</div><div><b>'+p.e+'</b>Classe energética</div></div><p>'+p.d+'</p><button class="btn alt" id="visit" type="button">Pedir visita a este imóvel</button></div>';
+$("#dlg").showModal();
+$("#visit").onclick=function(){$("#dlg").close();$("#cMsg").value="Tenho interesse no imóvel Ref. LM-"+(100+p.id)+" ("+p.t+", "+p.z+"). Gostaria de agendar uma visita.";$("#contacto").scrollIntoView();$("#cName").focus()}};
+$("#x").onclick=function(){$("#dlg").close()};
+$("#dlg").onclick=function(e){if(e.target===this)this.close()};
+$("#send").onclick=function(){var m=$("#msg");
+if(!$("#cName").value||!$("#cTel").value||!$("#cOk").checked){m.innerHTML='<div style="color:#a3262a;font-weight:600">Preencha o nome, o telemóvel e aceite o tratamento de dados.</div>';return}
+m.innerHTML='<div class="ok">Pedido registado (demonstração). No site real, seria enviado à agência.</div>'};
+init();
+</script>
+</body>
+</html>

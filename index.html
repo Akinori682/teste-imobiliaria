@@ -29,7 +29,7 @@ nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
 .hero::before{content:"";position:absolute;inset:0;opacity:.14;background:
 radial-gradient(circle at 50% 50%,transparent 0 9px,#fff 10px 11px,transparent 12px) 0 0/44px 44px,
 radial-gradient(circle at 0 0,transparent 0 9px,#fff 10px 11px,transparent 12px) 0 0/44px 44px}
-:root:not([data-theme="light"]) .hero{color:#06242b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{color:#06242b}}
 .hero .wrap{position:relative;padding-top:64px;padding-bottom:140px}
 .hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;max-width:14ch;letter-spacing:-.025em}
 .hero p{max-width:46ch;font-size:1.1rem;margin:16px 0 0;opacity:.92}
